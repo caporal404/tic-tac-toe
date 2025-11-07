@@ -1,7 +1,9 @@
 import { useState } from "react";
+import './App.css';
+import RestartPopup from "./components/RestartPopup";
 
 function App() {
-  const [board, setBoard] = useState(Array(9).fill(null)); // Plateau de jeu
+  const [board, setBoard] = useState(Array(9).fill(null)); // Game board
   const [isXNext, setIsXNext] = useState(true); // Alternance entre X et O
 
   // Vérifie le gagnant
@@ -31,7 +33,7 @@ function App() {
   };
 
   // Réinitialiser le jeu
-  const resetGame = () => {
+  const restartGame = () => {
     setBoard(Array(9).fill(null));
     setIsXNext(true);
   };
@@ -40,32 +42,25 @@ function App() {
   const isDraw = board.every(cell => cell !== null) && !winner;
 
   return (
-    <div style={{ textAlign: "center", padding: "20px" }}>
-      <h2>🎮 Jeu de Tic-Tac-Toe</h2>
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(3, 80px)",
-        gap: "5px",
-        justifyContent: "center"
-      }}>
+    <main>
+      <h2>Tic Tac Toe</h2>
+
+      <div className="board">
         {board.map((cell, index) => (
           <button
+            className="cell"
             key={index}
             onClick={() => handleClick(index)}
-            style={{
-              width: "80px",
-              height: "80px",
-              fontSize: "24px",
-              textAlign: "center",
-            }}
           >
             {cell}
           </button>
         ))}
       </div>
-      <h3>{winner ? `Gagnant : ${winner} 🎉` : isDraw ? "Match nul 🤝" : `Tour de : ${isXNext ? "X" : "O"}`}</h3>
-      <button onClick={resetGame} style={{ marginTop: "10px", padding: "10px" }}>Rejouer</button>
-    </div>
+
+      <h3>{`Tour de : ${isXNext ? "X" : "O"}`}</h3>
+
+      {(isDraw || winner) && <RestartPopup winner={ winner } onRestart={restartGame}/>}
+    </main>
   );
 }
 

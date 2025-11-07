@@ -1,0 +1,85 @@
+
+main { 
+  text-align: center;
+  padding: 20px
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 50px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 5px;
+  
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  font-size: 24px;
+  text-align: center;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s;
+  background-color: #242424;
+  color: #646cff;
+}
+
+.cell:hover, .cell:focus {
+  border-color: #646cff;
+}
+
+h3 {
+  margin-top: 30px;
+}
+
+/* Restart Popup */
+
+.restart-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background-color: #0d0d0d;
+  padding: 15px 20px;
+  border-radius: 10px;
+}
+
+.restart-popup .title {
+  font-size: 1.5rem;
+  margin: 0;
+  margin-bottom: 15px;
+  color: #aaa;
+}
+
+.restart-popup .content {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 0;
+  margin-bottom: 15px;
+  color: #535bf2;
+}
+
+.restart-popup .btn-restart { 
+  /* margin-top: 10px;  */
+  padding: 10px 25px; 
+  background-color: #646cff;
+  border: 1px solid #535bf2;
+  color: #fff;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 5px;
+  
+}
+
+.restart-popup .btn-restart:hover {
+  background-color: #535bf2;
+}
+
